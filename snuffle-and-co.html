@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snuffle & Co — British Dog Essentials & Countryside Walking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate: #3d5a73;
+    --slate-dark: #2c3e50;
+    --slate-light: #5b7fa6;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --pink: #c4678a;
+    --gold: #b8933a;
+    --grass: #4a7c5c;
+    --mud: #6b4a35;
+    --text: #2a2a2a;
+    --text-light: #5a5a5a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(61,90,115,0.97);
+    backdrop-filter: blur(8px);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--pink); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #fff; }
+
+  .nav-cta {
+    background: var(--pink);
+    color: #fff !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2px;
+  }
+  .nav-cta:hover { background: #b35980; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--slate);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 64px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 70% 50%, rgba(74,124,92,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(196,103,138,0.12) 0%, transparent 50%),
+      linear-gradient(135deg, #2c3e50 0%, #3d5a73 50%, #3d5a73 100%);
+  }
+
+  /* Subtle texture */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-text .eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .hero-text h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.0;
+    margin-bottom: 0.3rem;
+  }
+  .hero-text h1 em {
+    font-style: italic;
+    color: rgba(255,255,255,0.6);
+  }
+  .hero-text .amp {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--pink);
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+  }
+
+  .hero-subtitle {
+    margin-top: 1.5rem;
+    color: rgba(255,255,255,0.7);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 420px;
+  }
+
+  .hero-location {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+  .hero-location svg { width: 14px; height: 14px; }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--pink);
+    color: #fff;
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-radius: 2px;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #b35980; transform: translateY(-1px); }
+
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.85);
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 400;
+    border-radius: 2px;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.7); color: #fff; }
+
+  .hero-image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 0.8rem;
+  }
+
+  .hero-img {
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .hero-img:hover img { transform: scale(1.03); }
+  .hero-img:nth-child(1) { grid-column: 1/2; height: 220px; }
+  .hero-img:nth-child(2) { grid-column: 2/3; grid-row: 1/3; height: 100%; min-height: 320px; }
+  .hero-img:nth-child(3) { grid-column: 1/2; height: 190px; }
+
+  /* SECTION STYLES */
+  section { padding: 6rem 2rem; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 400;
+    color: var(--slate-dark);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-body {
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 580px;
+  }
+
+  /* ABOUT / ETHOS */
+  .about {
+    background: var(--cream);
+    position: relative;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-image {
+    position: relative;
+  }
+
+  .about-image img {
+    width: 100%;
+    border-radius: 4px;
+    display: block;
+    object-fit: cover;
+    height: 520px;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: var(--slate);
+    color: #fff;
+    padding: 1.5rem;
+    border-radius: 4px;
+    text-align: center;
+    width: 150px;
+  }
+
+  .about-badge .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--pink);
+  }
+
+  .about-badge .label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+    opacity: 0.8;
+    line-height: 1.4;
+  }
+
+  .ethos-list {
+    list-style: none;
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .ethos-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .ethos-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--pink);
+    margin-top: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  /* WALKS / SERVICES */
+  .services {
+    background: var(--slate-dark);
+    color: #fff;
+  }
+
+  .services .section-title { color: #fff; }
+  .services .section-body { color: rgba(255,255,255,0.65); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    margin-top: 3.5rem;
+    border: 1.5px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    padding: 2.5rem 2rem;
+    border-right: 1.5px solid rgba(255,255,255,0.08);
+    transition: background 0.3s;
+    position: relative;
+  }
+  .service-card:last-child { border-right: none; }
+  .service-card:hover { background: rgba(255,255,255,0.08); }
+
+  .service-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(196,103,138,0.15);
+    border: 1px solid rgba(196,103,138,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+  }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .service-duration {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 1rem;
+  }
+
+  .service-desc {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: #fff;
+  }
+  .service-price sup {
+    font-size: 1rem;
+    vertical-align: super;
+  }
+
+  .service-price-note {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 0.3rem;
+  }
+
+  .service-weekend {
+    margin-top: 1rem;
+    padding: 0.6rem 0.9rem;
+    background: rgba(196,103,138,0.12);
+    border: 1px solid rgba(196,103,138,0.25);
+    border-radius: 2px;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.6);
+  }
+  .service-weekend strong { color: var(--pink); }
+
+  .pricing-note {
+    margin-top: 2rem;
+    padding: 1.5rem 2rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+  }
+  .pricing-note strong { color: #fff; }
+  .pricing-note .dot {
+    width: 8px;
+    height: 8px;
+    background: var(--pink);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* GALLERY */
+  .gallery {
+    background: var(--warm-white);
+    padding-bottom: 2rem;
+  }
+
+  .gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 260px 220px;
+    gap: 0.6rem;
+  }
+
+  .gallery-item {
+    overflow: hidden;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.05); }
+
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-item.wide { grid-column: span 2; }
+
+  /* SHOP */
+  .shop {
+    background: var(--cream);
+  }
+
+  .shop-intro {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-bottom: 5rem;
+  }
+
+  .made-in-uk {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--slate);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 1.5rem;
+  }
+
+  .union-jack {
+    font-size: 1rem;
+  }
+
+  .shop-image img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+  }
+
+  /* BRANDS */
+  .brands-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--slate-dark);
+    margin-bottom: 2.5rem;
+  }
+
+  .brands-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .brand-card {
+    background: #fff;
+    border: 1px solid rgba(61,90,115,0.1);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .brand-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--slate);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .brand-card:hover { box-shadow: 0 8px 30px rgba(61,90,115,0.1); transform: translateY(-2px); }
+  .brand-card:hover::before { transform: scaleX(1); }
+
+  .brand-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--grass);
+    border: 1px solid var(--grass);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    margin-bottom: 0.8rem;
+  }
+
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--slate-dark);
+    margin-bottom: 0.3rem;
+  }
+
+  .brand-location {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+  }
+  .brand-location svg { display: inline; vertical-align: middle; margin-right: 3px; }
+
+  .brand-desc {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* COLLARS SECTION */
+  .collars-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+  .collars-row img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+
+  /* CONTACT */
+  .contact {
+    background: var(--slate);
+    color: #fff;
+  }
+
+  .contact .section-title { color: #fff; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info p {
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: rgba(255,255,255,0.75);
+    font-size: 0.9rem;
+  }
+
+  .contact-item-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  input, select, textarea {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 0.8rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.25); }
+  input:focus, select:focus, textarea:focus { border-color: var(--pink); }
+  select option { background: var(--slate-dark); }
+  textarea { resize: vertical; min-height: 100px; }
+
+  .submit-btn {
+    background: var(--pink);
+    color: #fff;
+    border: none;
+    padding: 1rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  .submit-btn:hover { background: #b35980; }
+
+  /* FOOTER */
+  footer {
+    background: var(--slate-dark);
+    padding: 2rem;
+    text-align: center;
+    color: rgba(255,255,255,0.35);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  footer a:hover { color: rgba(255,255,255,0.8); }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.5rem;
+  }
+  .footer-logo span { color: var(--pink); }
+
+  /* DIVIDER */
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: var(--pink);
+    margin: 1.5rem 0;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-image-grid { display: none; }
+    .about-grid, .shop-intro, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { border-right: none; border-bottom: 1.5px solid rgba(255,255,255,0.08); }
+    .service-card:last-child { border-bottom: none; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item.tall { grid-row: span 1; }
+    .brands-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .about-badge { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-text > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-text > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-text > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-text > *:nth-child(3) { animation-delay: 0.35s; }
+  .hero-text > *:nth-child(4) { animation-delay: 0.45s; }
+  .hero-text > *:nth-child(5) { animation-delay: 0.55s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Snuffle <span>&</span> Co</div>
+  <ul class="nav-links">
+    <li><a href="#walks">Walks</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#purchase">Buy</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <p class="eyebrow">Burwash, East Sussex</p>
+      <h1>Snuffle</h1>
+      <h1 class="amp">& Co</h1>
+      <p class="hero-subtitle">Countryside dog walking in the heart of the High Weald, paired with the very finest British-made dog accessories. Because your dog deserves nothing less.</p>
+      <div class="hero-location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+        Burwash, East Sussex · Small groups · Big adventures
+      </div>
+      <div class="hero-buttons">
+        <a href="#walks" class="btn-primary">View Our Walks</a>
+        <a href="#shop" class="btn-outline">Browse the Shop</a>
+      </div>
+    </div>
+    <div class="hero-image-grid">
+      <div class="hero-img">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAAEAAAAAAAD" alt="Dogs on countryside walk" 
+          onerror="this.parentElement.style.background='#4a7c5c'; this.style.display='none';" />
+      </div>
+      <div class="hero-img" style="background: linear-gradient(135deg, #3d5a73, #2c3e50); display:flex; align-items:center; justify-content:center;">
+        <div style="text-align:center; color:rgba(255,255,255,0.3); font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-style:italic; padding:2rem;">
+          Small groups<br>Big hearts
+        </div>
+      </div>
+      <div class="hero-img" style="background: linear-gradient(135deg, #6b4a35, #4a3025); display:flex; align-items:center; justify-content:center;">
+        <div style="text-align:center; color:rgba(255,255,255,0.3); font-family:'Cormorant Garamond',serif; font-size:1rem; font-style:italic; padding:1.5rem;">
+          British made<br>with love
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-image">
+        <div style="width:100%; height:520px; background: linear-gradient(135deg, var(--slate), var(--slate-dark)); border-radius:4px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
+          <div style="text-align:center; color:rgba(255,255,255,0.15); font-family:'Cormorant Garamond',serif; font-size:3rem; font-style:italic;">
+            🐾
+          </div>
+          <div style="position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top, rgba(0,0,0,0.3), transparent); padding:2rem; color:rgba(255,255,255,0.6); font-size:0.85rem; font-family:'Cormorant Garamond',serif; font-style:italic; text-align:center;">
+            Out in the High Weald, whatever the weather.
+          </div>
+        </div>
+        <div class="about-badge">
+          <div class="num">3</div>
+          <div class="label">Dogs max per walk</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">Dogs first. Always.</h2>
+        <div class="divider"></div>
+        <p class="section-body">
+          Snuffle & Co was born from a genuine love of dogs and the beautiful Sussex countryside on our doorstep. We're based in Burwash, nestled in the High Weald, and every walk we offer is designed around what actually matters — your dog's wellbeing, their freedom to sniff, explore, and just be a dog.
+        </p>
+        <p class="section-body" style="margin-top: 1rem;">
+          We keep our groups deliberately small — never more than three dogs on a countryside walk. That means proper attention, genuine care, and walks that feel like an adventure rather than a convoy. When it comes to accessories, we only stock what we'd put on our own dogs — all made right here in Britain.
+        </p>
+        <ul class="ethos-list">
+          <li>Maximum 3 dogs per countryside group walk — small by design, not default</li>
+          <li>Solo walks and home check-ins available for those who need it</li>
+          <li>All leads, collars and coats sourced exclusively from British makers</li>
+          <li>Fully insured, experienced, and genuinely passionate about dogs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WALKS / SERVICES -->
+<section class="services" id="walks">
+  <div class="section-inner">
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Walks, Strolls & Pop-ins</h2>
+    <p class="section-body">Everything tailored to your dog's needs, across some of the finest countryside East Sussex has to offer.</p>
+
+    <div class="services-grid">
+      <!-- Group Country Walk -->
+      <div class="service-card">
+        <div class="service-icon">🌿</div>
+        <div class="service-name">Country Walk</div>
+        <div class="service-duration">60 Minutes · Group</div>
+        <p class="service-desc">
+          The heart of what we do. Up to three dogs out in the High Weald countryside — proper fields, footpaths and fresh air. We keep it small so every dog gets the attention they deserve and the freedom to genuinely explore.
+        </p>
+        <div class="service-price"><sup>£</sup>15</div>
+        <div class="service-price-note">per dog · Mon–Fri</div>
+        <div class="service-weekend"><strong>£25</strong> weekends & bank holidays</div>
+      </div>
+
+      <!-- Solo Walk -->
+      <div class="service-card">
+        <div class="service-icon">🐕</div>
+        <div class="service-name">Solo Walk</div>
+        <div class="service-duration">30 Minutes · One-to-One</div>
+        <p class="service-desc">
+          Just your dog and us. Perfect for reactive dogs, those who need a quieter outing, or simply dogs who thrive with undivided attention. A focused, calm half hour at their pace.
+        </p>
+        <div class="service-price"><sup>£</sup>15</div>
+        <div class="service-price-note">per dog · Mon–Fri</div>
+        <div class="service-weekend"><strong>£25</strong> weekends & bank holidays</div>
+      </div>
+
+      <!-- Check-in -->
+      <div class="service-card">
+        <div class="service-icon">🏡</div>
+        <div class="service-name">Home Check-in</div>
+        <div class="service-duration">30 Minutes · At Home</div>
+        <p class="service-desc">
+          A friendly face, a fuss, a comfort break and a little play. Ideal for puppies, senior dogs, or anyone who simply needs a midday visit. We come to you, so your dog stays in their safe, familiar space.
+        </p>
+        <div class="service-price"><sup>£</sup>15</div>
+        <div class="service-price-note">per visit · Mon–Fri</div>
+        <div class="service-weekend"><strong>£25</strong> weekends & bank holidays</div>
+      </div>
+    </div>
+
+    <div class="pricing-note">
+      <div class="dot"></div>
+      <div>
+        <strong>Multiple dogs from the same household?</strong> Additional dogs from the same home are just <strong>£3 extra</strong> each — because families should walk together.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY strip -->
+<section class="gallery" id="gallery">
+  <div class="section-inner">
+    <div class="gallery-header">
+      <div>
+        <p class="section-label">Out & About</p>
+        <h2 class="section-title" style="margin-bottom:0;">Life on the Lead</h2>
+      </div>
+      <p style="color:var(--text-light); font-size:0.85rem; max-width:260px; text-align:right; line-height:1.6;">
+        Follow along on Instagram <strong>@snufflecoltd</strong> for daily muddy faces and sunny field shots.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item tall" style="background:linear-gradient(135deg, #4a7c5c, #2d5c40);">
+        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.15);font-size:4rem;">🌾</div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg, #3d5a73, #2c3e50);">
+        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.15);font-size:3rem;">🐾</div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg, #6b4a35, #4a3025);">
+        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.15);font-size:3rem;">🦮</div>
+      </div>
+      <div class="gallery-item wide" style="background:linear-gradient(135deg, #5b7fa6, #3d5a73);">
+        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.15);font-size:3rem;">🌿</div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg, #c4678a, #a0506e);">
+        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.15);font-size:3rem;">🐶</div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg, #4a7c5c, #3d5a73);">
+        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.15);font-size:3rem;">🏡</div>
+      </div>
+    </div>
+
+    <p style="text-align:center; margin-top:1.5rem; color:var(--text-light); font-size:0.85rem; font-style:italic;">
+      Imagery courtesy of the gorgeous dogs and clients of Snuffle & Co — East Sussex's finest.
+    </p>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="shop" id="shop">
+  <div class="section-inner">
+    <div class="shop-intro">
+      <div>
+        <p class="section-label">The Shop</p>
+        <h2 class="section-title">Beautifully British Dog Accessories</h2>
+        <div class="divider"></div>
+        <p class="section-body">
+          Every collar, lead, coat and harness in our shop is made in the UK. Full stop. We actively choose not to stock anything manufactured overseas, because we believe in supporting British craftspeople and in products built to last — not landfill.
+        </p>
+        <p class="section-body" style="margin-top:1rem;">
+          If it hasn't been made by hand in Britain by people who genuinely care about quality, it won't find a home on our shelves. That's a promise we make to our customers, and to the makers we're proud to champion.
+        </p>
+        <div class="made-in-uk">
+          <span class="union-jack">🇬🇧</span>
+          100% British-Made — No Exceptions
+        </div>
+      </div>
+      <div class="shop-image">
+        <div style="width:100%;height:380px;background:linear-gradient(135deg, var(--slate-dark), var(--slate)); border-radius:4px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.1); font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-style:italic; text-align:center; padding:2rem;">
+          Handmade with care,<br>somewhere in Britain.
+        </div>
+      </div>
+    </div>
+
+    <!-- BRANDS -->
+    <div id="brands">
+      <h3 class="brands-title">The Brands We're Proud to Stock</h3>
+      <div class="brands-grid">
+
+        <!-- Hawk & Miller -->
+        <div class="brand-card">
+          <span class="brand-tag">🇬🇧 Made in England</span>
+          <div class="brand-name">Hawk & Miller</div>
+          <div class="brand-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+            England
+          </div>
+          <p class="brand-desc">
+            Hawk & Miller are makers of exceptional dog coats, crafted by hand right here in England. Their waxed canvas coats — think deep chocolate brown with brass snap buttons and a fleece lining — are the kind of thing you buy once and hand down. Built for British weather, designed for the British countryside, and absolutely made for the kind of dogs who'd wear them with quiet dignity. They also produce gorgeous wool blanket coats in bold heritage stripes. These aren't dog coats — they're heirlooms.
+          </p>
+          <div class="collars-row">
+            <div style="height:140px; background:linear-gradient(135deg,#5c3d28,#3d2518); border-radius:3px; display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.2);font-size:0.8rem;text-align:center;padding:1rem;">Waxed Canvas Coat<br>Chocolate</div>
+            <div style="height:140px; background:linear-gradient(135deg,#1a2540,#c47020,#c02020); border-radius:3px; display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.2);font-size:0.8rem;text-align:center;padding:1rem;">Wool Blanket Coat<br>Heritage Stripe</div>
+          </div>
+        </div>
+
+        <!-- Snuffle & Co own leather -->
+        <div class="brand-card">
+          <span class="brand-tag">🇬🇧 British Craft</span>
+          <div class="brand-name">Snuffle & Co Leatherwork</div>
+          <div class="brand-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+            Burwash, East Sussex
+          </div>
+          <p class="brand-desc">
+            Our own hand-cut leather leads and collars, made in-house using vegetable tanned leather and solid brass fittings. Each piece is individually crafted — not mass produced, not outsourced. Available in a range of colours including our favourite forest green and rust red. Beautiful from day one. Even better after a year of proper use.
+          </p>
+          <div class="collars-row">
+            <div style="height:140px; background:linear-gradient(135deg,#1a5c35,#c44a18); border-radius:3px; display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.2);font-size:0.8rem;text-align:center;padding:1rem;">Biothane Leads<br>Green & Rust</div>
+            <div style="height:140px; background:linear-gradient(135deg,#4a7c5c,#b8933a); border-radius:3px; display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.2);font-size:0.8rem;text-align:center;padding:1rem;">Brass Hardware<br>British Leather</div>
+          </div>
+        </div>
+
+        <!-- Liberty-style collars brand -->
+        <div class="brand-card">
+          <span class="brand-tag">🇬🇧 British Design</span>
+          <div class="brand-name">British Collar Makers</div>
+          <div class="brand-location">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+            United Kingdom
+          </div>
+          <p class="brand-desc">
+            Fabric collars made with the sort of prints you'd expect from the finest British textile tradition — Liberty-inspired florals, meadow blooms, and tweed weaves that would look right at home on a country estate. Each collar is lined and stitched with solid brass hardware, designed to be worn with personality. Because why should a dog's collar be boring when the British fabric industry is this good?
+          </p>
+          <div class="collars-row">
+            <div style="height:140px; background:linear-gradient(135deg,#87ceeb,#ffd700,#4a7c5c); border-radius:3px; display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,0.15);font-size:0.8rem;text-align:center;padding:1rem;">Liberty Floral<br>Collar Range</div>
+            <div style="height:140px; background:linear-gradient(135deg,#1a5580,#4a9a6a,#2a3a8a); border-radius:3px; display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.2);font-size:0.8rem;text-align:center;padding:1rem;">British Tweed<br>Collar Range</div>
+          </div>
+        </div>
+
+        <!-- Our ethos card -->
+        <div class="brand-card" style="background:var(--slate); border-color:transparent;">
+          <span class="brand-tag" style="color:rgba(255,255,255,0.5); border-color:rgba(255,255,255,0.2);">Our Promise</span>
+          <div class="brand-name" style="color:#fff;">Why Only British?</div>
+          <div class="brand-location" style="color:rgba(255,255,255,0.4);">Because it matters.</div>
+          <p class="brand-desc" style="color:rgba(255,255,255,0.6);">
+            We're not anti-anything. We simply choose to put our money where our values are. British makers use better materials, pay fair wages, and produce products with genuine longevity. Every pound you spend in our shop stays in the British economy and supports craftspeople doing work they're genuinely proud of.
+          </p>
+          <p class="brand-desc" style="color:rgba(255,255,255,0.6); margin-top:0.8rem;">
+            Dogs deserve kit that's built to last as long as they do. We'll never compromise on that.
+          </p>
+          <div style="margin-top:1.5rem;">
+            <a href="#contact" class="btn-primary" style="font-size:0.78rem; padding:0.7rem 1.5rem; display:inline-block;">Get in Touch</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PURCHASE SHOP -->
+<section id="purchase" style="background: var(--warm-white); padding: 6rem 2rem; position:relative;">
+  <div class="section-inner">
+    <p class="section-label">Browse & Buy</p>
+    <h2 class="section-title">Shop British Dog Accessories</h2>
+    <div class="divider"></div>
+    <p class="section-body" style="margin-bottom:0.8rem;">Everything below is handmade in Britain, chosen because we'd put it on our own dogs. Click any product to see full details, pick your size or colour, and add it to your basket. Checkout is handled securely through PayPal — you don't need a PayPal account, just a card.</p>
+
+    <div style="display:inline-flex; align-items:center; gap:0.5rem; background:#f5f0e8; border:1px solid rgba(61,90,115,0.1); padding:0.5rem 1rem; border-radius:2px; margin-bottom:3rem; font-size:0.8rem; color:var(--text-light);">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4a7c5c" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Secure checkout via PayPal · No account needed · Cards accepted
+    </div>
+
+    <!-- Sticky basket bar -->
+    <div id="cart-bar" style="display:none; position:sticky; top:64px; z-index:50; background:var(--slate); color:#fff; padding:0.9rem 1.5rem; border-radius:4px; margin-bottom:2rem; align-items:center; justify-content:space-between; box-shadow:0 4px 20px rgba(44,62,80,0.25);">
+      <span style="font-size:0.9rem;">🛒 <strong id="cart-count">0</strong> item(s) — <strong>£<span id="cart-total">0.00</span></strong></span>
+      <button onclick="openBasket()" style="background:var(--pink);color:#fff;border:none;padding:0.5rem 1.2rem;border-radius:2px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;">View Basket & Pay</button>
+    </div>
+
+    <!-- Category tabs -->
+    <div style="display:flex; gap:0.6rem; margin-bottom:2.5rem; flex-wrap:wrap;">
+      <button class="cat-tab active" onclick="filterCat('all',this)">All Products</button>
+      <button class="cat-tab" onclick="filterCat('coats',this)">Coats & Jackets</button>
+      <button class="cat-tab" onclick="filterCat('leads',this)">Leads & Collars</button>
+    </div>
+
+    <!-- Product list — each item is a row that expands -->
+    <div id="product-list">
+
+      <!-- PRODUCT 1 -->
+      <div class="prow" data-category="coats" data-id="1">
+        <div class="prow-summary" onclick="toggleProduct(1)">
+          <div class="prow-thumb" style="background:linear-gradient(135deg,#5c3d28,#3d2518);">🧥</div>
+          <div class="prow-info">
+            <div class="prow-brand">Hawk &amp; Miller · Made in England</div>
+            <div class="prow-name">Waxed Canvas Dog Coat</div>
+            <div class="prow-tagline">Chocolate brown · Fleece-lined · Brass snap buttons</div>
+          </div>
+          <div class="prow-right">
+            <div class="prow-price">£85</div>
+            <div class="prow-toggle" id="toggle-1">
+              <span>View Details</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="prow-detail" id="detail-1">
+          <div class="prow-detail-inner">
+            <div class="prow-detail-img" style="background:linear-gradient(135deg,#5c3d28,#3d2518);">
+              <span style="font-size:4rem;">🧥</span>
+              <div class="prow-detail-badge">Hawk &amp; Miller</div>
+            </div>
+            <div class="prow-detail-content">
+              <div class="prow-detail-brand">Hawk &amp; Miller · Made in England 🇬🇧</div>
+              <h3 class="prow-detail-title">Waxed Canvas Dog Coat</h3>
+              <p class="prow-detail-desc">Made by hand in England, this is the dog coat we'd put on our own dogs without hesitation. The chocolate brown waxed canvas outer sheds rain and wind brilliantly, while the warm fleece lining keeps your dog comfortable on even the coldest High Weald mornings. Solid brass snap buttons, thoughtfully shaped for a comfortable fit around the neck and chest. The kind of coat that looks better with every muddy adventure.</p>
+              <div class="prow-detail-features">
+                <span class="feat">Waxed canvas outer</span>
+                <span class="feat">Fleece lining</span>
+                <span class="feat">Brass snap buttons</span>
+                <span class="feat">Made in England</span>
+              </div>
+              <div class="prow-options">
+                <div class="prow-option-group">
+                  <label class="opt-label">Size</label>
+                  <select class="opt-select" id="opt-size-1">
+                    <option value="XS">XS — 26 to 32cm back length</option>
+                    <option value="S">S — 33 to 40cm back length</option>
+                    <option value="M" selected>M — 41 to 50cm back length</option>
+                    <option value="L">L — 51 to 60cm back length</option>
+                    <option value="XL">XL — 61 to 70cm back length</option>
+                  </select>
+                </div>
+                <div class="prow-option-group" style="width:80px;">
+                  <label class="opt-label">Qty</label>
+                  <select class="opt-select" id="opt-qty-1">
+                    <option>1</option><option>2</option><option>3</option>
+                  </select>
+                </div>
+              </div>
+              <div class="prow-detail-footer">
+                <div class="prow-detail-price">£85</div>
+                <button class="btn-add" onclick="addItem('Hawk &amp; Miller Waxed Canvas Coat','opt-size-1',85,'opt-qty-1',this)">Add to Basket</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 2 -->
+      <div class="prow" data-category="coats" data-id="2">
+        <div class="prow-summary" onclick="toggleProduct(2)">
+          <div class="prow-thumb" style="background:linear-gradient(135deg,#1a2540,#c47020,#c02020);">🧥</div>
+          <div class="prow-info">
+            <div class="prow-brand">Hawk &amp; Miller · Made in England</div>
+            <div class="prow-name">Heritage Wool Blanket Coat</div>
+            <div class="prow-tagline">Navy, amber &amp; red stripes · 100% wool · British classic</div>
+          </div>
+          <div class="prow-right">
+            <div class="prow-price">£95</div>
+            <div class="prow-toggle" id="toggle-2"><span>View Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          </div>
+        </div>
+        <div class="prow-detail" id="detail-2">
+          <div class="prow-detail-inner">
+            <div class="prow-detail-img" style="background:linear-gradient(135deg,#1a2540,#c47020,#c02020);">
+              <span style="font-size:4rem;">🧥</span>
+              <div class="prow-detail-badge">Hawk &amp; Miller</div>
+            </div>
+            <div class="prow-detail-content">
+              <div class="prow-detail-brand">Hawk &amp; Miller · Made in England 🇬🇧</div>
+              <h3 class="prow-detail-title">Heritage Wool Blanket Coat</h3>
+              <p class="prow-detail-desc">Bold, beautiful and unmistakably British. These heritage stripe wool blanket coats are made in England from 100% wool with that iconic navy, amber and red palette — the kind of thing that turns heads on a country walk. Soft fleece lining inside, navy webbing belly strap with a solid clip, and a collar shaped to sit comfortably on any breed. This one genuinely gets compliments every single time.</p>
+              <div class="prow-detail-features">
+                <span class="feat">100% wool outer</span>
+                <span class="feat">Heritage stripe</span>
+                <span class="feat">Fleece lining</span>
+                <span class="feat">Navy webbing strap</span>
+                <span class="feat">Made in England</span>
+              </div>
+              <div class="prow-options">
+                <div class="prow-option-group">
+                  <label class="opt-label">Size</label>
+                  <select class="opt-select" id="opt-size-2">
+                    <option value="XS">XS — 26 to 32cm back length</option>
+                    <option value="S">S — 33 to 40cm back length</option>
+                    <option value="M" selected>M — 41 to 50cm back length</option>
+                    <option value="L">L — 51 to 60cm back length</option>
+                    <option value="XL">XL — 61 to 70cm back length</option>
+                  </select>
+                </div>
+                <div class="prow-option-group" style="width:80px;">
+                  <label class="opt-label">Qty</label>
+                  <select class="opt-select" id="opt-qty-2"><option>1</option><option>2</option><option>3</option></select>
+                </div>
+              </div>
+              <div class="prow-detail-footer">
+                <div class="prow-detail-price">£95</div>
+                <button class="btn-add" onclick="addItem('Hawk &amp; Miller Heritage Wool Blanket Coat','opt-size-2',95,'opt-qty-2',this)">Add to Basket</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 3 -->
+      <div class="prow" data-category="leads" data-id="3">
+        <div class="prow-summary" onclick="toggleProduct(3)">
+          <div class="prow-thumb" style="background:linear-gradient(135deg,#1a5c35,#c44a18);">🔗</div>
+          <div class="prow-info">
+            <div class="prow-brand">Snuffle &amp; Co · Burwash, East Sussex</div>
+            <div class="prow-name">Hand-Cut Biothane Lead</div>
+            <div class="prow-tagline">Solid brass hardware · Forest Green or Rust Red · Waterproof</div>
+          </div>
+          <div class="prow-right">
+            <div class="prow-price">£28</div>
+            <div class="prow-toggle" id="toggle-3"><span>View Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          </div>
+        </div>
+        <div class="prow-detail" id="detail-3">
+          <div class="prow-detail-inner">
+            <div class="prow-detail-img" style="background:linear-gradient(135deg,#1a5c35,#c44a18);">
+              <span style="font-size:4rem;">🔗</span>
+              <div class="prow-detail-badge" style="background:var(--pink);">Snuffle &amp; Co</div>
+            </div>
+            <div class="prow-detail-content">
+              <div class="prow-detail-brand">Snuffle &amp; Co · Burwash, East Sussex 🇬🇧</div>
+              <h3 class="prow-detail-title">Hand-Cut Biothane Lead</h3>
+              <p class="prow-detail-desc">Cut, finished and assembled by hand right here in Burwash. Each lead is individually made — no two are identical in the way they're finished. Solid brass trigger clip and D-rings throughout. Comes in our favourite Forest Green and a rich Rust Red, both of which look properly beautiful with the mud of the High Weald on them. Easy to wipe clean, built to last years.</p>
+              <div class="prow-detail-features">
+                <span class="feat">Hand-cut biothane</span>
+                <span class="feat">Solid brass hardware</span>
+                <span class="feat">Waterproof</span>
+                <span class="feat">Made in Burwash</span>
+              </div>
+              <div class="prow-options">
+                <div class="prow-option-group">
+                  <label class="opt-label">Colour</label>
+                  <select class="opt-select" id="opt-size-3">
+                    <option value="Forest Green">Forest Green</option>
+                    <option value="Rust Red">Rust Red</option>
+                  </select>
+                </div>
+                <div class="prow-option-group" style="width:80px;">
+                  <label class="opt-label">Qty</label>
+                  <select class="opt-select" id="opt-qty-3"><option>1</option><option>2</option><option>3</option></select>
+                </div>
+              </div>
+              <div class="prow-detail-footer">
+                <div class="prow-detail-price">£28</div>
+                <button class="btn-add" onclick="addItem('Snuffle &amp; Co Hand-Cut Biothane Lead','opt-size-3',28,'opt-qty-3',this)">Add to Basket</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 4 -->
+      <div class="prow" data-category="leads" data-id="4">
+        <div class="prow-summary" onclick="toggleProduct(4)">
+          <div class="prow-thumb" style="background:linear-gradient(135deg,#4a7c5c,#b8933a);">⭕</div>
+          <div class="prow-info">
+            <div class="prow-brand">Snuffle &amp; Co · Burwash, East Sussex</div>
+            <div class="prow-name">Vegetable Tanned Leather Collar</div>
+            <div class="prow-tagline">Hand-cut · Solid brass buckle · Gets better with age</div>
+          </div>
+          <div class="prow-right">
+            <div class="prow-price">£32</div>
+            <div class="prow-toggle" id="toggle-4"><span>View Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          </div>
+        </div>
+        <div class="prow-detail" id="detail-4">
+          <div class="prow-detail-inner">
+            <div class="prow-detail-img" style="background:linear-gradient(135deg,#4a7c5c,#b8933a);">
+              <span style="font-size:4rem;">⭕</span>
+              <div class="prow-detail-badge" style="background:var(--pink);">Snuffle &amp; Co</div>
+            </div>
+            <div class="prow-detail-content">
+              <div class="prow-detail-brand">Snuffle &amp; Co · Burwash, East Sussex 🇬🇧</div>
+              <h3 class="prow-detail-title">Vegetable Tanned Leather Collar</h3>
+              <p class="prow-detail-desc">Hand-cut from vegetable tanned leather and finished with a solid brass buckle and D-ring. This is not a collar you replace in a year — it's one that becomes your dog's. The leather darkens and softens beautifully with wear, taking on the character of the dog wearing it. We make these ourselves, so every single one is just a little bit different.</p>
+              <div class="prow-detail-features">
+                <span class="feat">Vegetable tanned leather</span>
+                <span class="feat">Solid brass buckle</span>
+                <span class="feat">Hand-cut in Burwash</span>
+                <span class="feat">Ages beautifully</span>
+              </div>
+              <div class="prow-options">
+                <div class="prow-option-group">
+                  <label class="opt-label">Neck Size</label>
+                  <select class="opt-select" id="opt-size-4">
+                    <option value="XS">XS — 22 to 28cm neck</option>
+                    <option value="S">S — 29 to 35cm neck</option>
+                    <option value="M" selected>M — 36 to 44cm neck</option>
+                    <option value="L">L — 45 to 55cm neck</option>
+                  </select>
+                </div>
+                <div class="prow-option-group" style="width:80px;">
+                  <label class="opt-label">Qty</label>
+                  <select class="opt-select" id="opt-qty-4"><option>1</option><option>2</option><option>3</option></select>
+                </div>
+              </div>
+              <div class="prow-detail-footer">
+                <div class="prow-detail-price">£32</div>
+                <button class="btn-add" onclick="addItem('Snuffle &amp; Co Vegetable Tanned Leather Collar','opt-size-4',32,'opt-qty-4',this)">Add to Basket</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 5 -->
+      <div class="prow" data-category="leads" data-id="5">
+        <div class="prow-summary" onclick="toggleProduct(5)">
+          <div class="prow-thumb" style="background:linear-gradient(135deg,#87ceeb,#ffd700,#4a7c5c);">🌸</div>
+          <div class="prow-info">
+            <div class="prow-brand">British Collar Makers · UK</div>
+            <div class="prow-name">Liberty-Print Fabric Collar</div>
+            <div class="prow-tagline">British florals &amp; meadow prints · Brass hardware · Lined</div>
+          </div>
+          <div class="prow-right">
+            <div class="prow-price">£24</div>
+            <div class="prow-toggle" id="toggle-5"><span>View Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          </div>
+        </div>
+        <div class="prow-detail" id="detail-5">
+          <div class="prow-detail-inner">
+            <div class="prow-detail-img" style="background:linear-gradient(135deg,#87ceeb,#ffd700,#4a7c5c);">
+              <span style="font-size:4rem;">🌸</span>
+              <div class="prow-detail-badge" style="background:var(--grass);">British Fabric</div>
+            </div>
+            <div class="prow-detail-content">
+              <div class="prow-detail-brand">British Collar Makers · United Kingdom 🇬🇧</div>
+              <h3 class="prow-detail-title">Liberty-Print Fabric Collar</h3>
+              <p class="prow-detail-desc">Made using Liberty-inspired British florals and meadow prints — the sort of fabric that feels genuinely special. Fully lined, stitched with care, and finished with solid brass hardware throughout. Because your dog's collar is the first thing people notice, and plain black nylon really isn't good enough when British textiles are this beautiful.</p>
+              <div class="prow-detail-features">
+                <span class="feat">Liberty-inspired print</span>
+                <span class="feat">Fully lined</span>
+                <span class="feat">Brass hardware</span>
+                <span class="feat">Made in UK</span>
+              </div>
+              <div class="prow-options">
+                <div class="prow-option-group">
+                  <label class="opt-label">Neck Size</label>
+                  <select class="opt-select" id="opt-size-5">
+                    <option value="XS">XS — 22 to 28cm neck</option>
+                    <option value="S">S — 29 to 35cm neck</option>
+                    <option value="M" selected>M — 36 to 44cm neck</option>
+                    <option value="L">L — 45 to 55cm neck</option>
+                  </select>
+                </div>
+                <div class="prow-option-group" style="width:80px;">
+                  <label class="opt-label">Qty</label>
+                  <select class="opt-select" id="opt-qty-5"><option>1</option><option>2</option><option>3</option></select>
+                </div>
+              </div>
+              <div class="prow-detail-footer">
+                <div class="prow-detail-price">£24</div>
+                <button class="btn-add" onclick="addItem('Liberty-Print Fabric Collar','opt-size-5',24,'opt-qty-5',this)">Add to Basket</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 6 -->
+      <div class="prow" data-category="leads" data-id="6">
+        <div class="prow-summary" onclick="toggleProduct(6)">
+          <div class="prow-thumb" style="background:linear-gradient(135deg,#1a5580,#4a9a6a);">🏴󠁧󠁢󠁳󠁣󠁴󠁿</div>
+          <div class="prow-info">
+            <div class="prow-brand">British Collar Makers · UK</div>
+            <div class="prow-name">British Tweed Collar</div>
+            <div class="prow-tagline">Heritage tweed weave · Brass hardware · Country classic</div>
+          </div>
+          <div class="prow-right">
+            <div class="prow-price">£26</div>
+            <div class="prow-toggle" id="toggle-6"><span>View Details</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          </div>
+        </div>
+        <div class="prow-detail" id="detail-6">
+          <div class="prow-detail-inner">
+            <div class="prow-detail-img" style="background:linear-gradient(135deg,#1a5580,#4a9a6a);">
+              <span style="font-size:4rem;">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span>
+              <div class="prow-detail-badge" style="background:var(--grass);">British Fabric</div>
+            </div>
+            <div class="prow-detail-content">
+              <div class="prow-detail-brand">British Collar Makers · United Kingdom 🇬🇧</div>
+              <h3 class="prow-detail-title">British Tweed Collar</h3>
+              <p class="prow-detail-desc">A proper country dog collar. Made from British tweed weave fabric with solid brass fittings — the sort of thing that looks completely at home on a Spaniel bounding through a field or a Lab sitting quietly outside a village pub. Classic, beautifully made, and the kind of thing you buy as a gift for a dog and the owner ends up showing off to everyone they meet.</p>
+              <div class="prow-detail-features">
+                <span class="feat">British tweed weave</span>
+                <span class="feat">Brass hardware</span>
+                <span class="feat">Country classic</span>
+                <span class="feat">Made in UK</span>
+              </div>
+              <div class="prow-options">
+                <div class="prow-option-group">
+                  <label class="opt-label">Neck Size</label>
+                  <select class="opt-select" id="opt-size-6">
+                    <option value="XS">XS — 22 to 28cm neck</option>
+                    <option value="S">S — 29 to 35cm neck</option>
+                    <option value="M" selected>M — 36 to 44cm neck</option>
+                    <option value="L">L — 45 to 55cm neck</option>
+                  </select>
+                </div>
+                <div class="prow-option-group" style="width:80px;">
+                  <label class="opt-label">Qty</label>
+                  <select class="opt-select" id="opt-qty-6"><option>1</option><option>2</option><option>3</option></select>
+                </div>
+              </div>
+              <div class="prow-detail-footer">
+                <div class="prow-detail-price">£26</div>
+                <button class="btn-add" onclick="addItem('British Tweed Collar','opt-size-6',26,'opt-qty-6',this)">Add to Basket</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end product-list -->
+
+    <!-- ===== BASKET OVERLAY ===== -->
+    <div id="basket-overlay" onclick="closeBasket()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:300;"></div>
+
+    <div id="basket-panel" style="display:none;position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:#fff;z-index:301;box-shadow:-6px 0 40px rgba(0,0,0,0.18);overflow-y:auto;flex-direction:column;">
+
+      <!-- Panel header -->
+      <div style="background:var(--slate-dark);padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:#fff;">Your Basket</div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.45);letter-spacing:0.08em;text-transform:uppercase;margin-top:0.2rem;">Secure checkout via PayPal</div>
+        </div>
+        <button onclick="closeBasket()" style="background:rgba(255,255,255,0.1);border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">×</button>
+      </div>
+
+      <!-- Items -->
+      <div id="basket-items" style="flex:1;padding:1.5rem 2rem;min-height:200px;"></div>
+
+      <!-- Empty state -->
+      <div id="basket-empty" style="text-align:center;padding:3rem 2rem;color:var(--text-light);">
+        <div style="font-size:3rem;margin-bottom:1rem;">🛒</div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:0.5rem;color:var(--slate-dark);">Your basket is empty</p>
+        <p style="font-size:0.85rem;">Click any product above to browse and add items.</p>
+      </div>
+
+      <!-- Checkout footer -->
+      <div id="basket-footer" style="display:none;padding:1.5rem 2rem;border-top:1px solid #eee;background:#faf8f4;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;font-size:0.85rem;color:var(--text-light);">
+          <span>Subtotal</span><span id="b-subtotal">£0.00</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;font-size:0.82rem;color:var(--text-light);">
+          <span>Postage &amp; packing</span><span style="color:var(--grass);font-weight:500;">FREE</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.8rem 0;border-top:1px solid #e8e4dc;margin-bottom:1.2rem;">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--slate-dark);">Total</span>
+          <strong id="b-total" style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--slate-dark);">£0.00</strong>
+        </div>
+
+        <!-- PayPal button -->
+        <div id="paypal-container" style="margin-bottom:0.8rem;"></div>
+
+        <button onclick="closeBasket()" style="width:100%;background:none;border:1px solid #ddd;color:var(--text-light);padding:0.75rem;font-family:'DM Sans',sans-serif;font-size:0.8rem;cursor:pointer;border-radius:2px;">Continue Shopping</button>
+
+        <p style="font-size:0.73rem;color:#aaa;text-align:center;margin-top:1rem;line-height:1.5;">
+          🔒 Payment processed securely by PayPal. You can pay by card without a PayPal account.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Shop styles -->
+<style>
+  /* Category tabs */
+  .cat-tab {
+    background: none;
+    border: 1px solid rgba(61,90,115,0.2);
+    color: var(--text-light);
+    padding: 0.5rem 1.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .cat-tab:hover, .cat-tab.active {
+    background: var(--slate);
+    color: #fff;
+    border-color: var(--slate);
+  }
+
+  /* Product row */
+  .prow {
+    border: 1px solid rgba(61,90,115,0.1);
+    border-radius: 4px;
+    margin-bottom: 0.8rem;
+    background: #fff;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .prow:hover { box-shadow: 0 4px 20px rgba(61,90,115,0.1); }
+
+  .prow-summary {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .prow-thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+
+  .prow-info { flex: 1; min-width: 0; }
+  .prow-brand { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grass); margin-bottom: 0.2rem; }
+  .prow-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--slate-dark); }
+  .prow-tagline { font-size: 0.78rem; color: var(--text-light); margin-top: 0.2rem; }
+
+  .prow-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; flex-shrink: 0; }
+  .prow-price { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--slate-dark); }
+  .prow-toggle { display: flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; color: var(--slate-light); letter-spacing: 0.05em; transition: color 0.2s; }
+  .prow-toggle.open { color: var(--pink); }
+  .prow-toggle.open svg { transform: rotate(180deg); }
+  .prow-toggle svg { transition: transform 0.3s; }
+
+  /* Expandable detail */
+  .prow-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1);
+    border-top: 0px solid transparent;
+  }
+  .prow-detail.open {
+    max-height: 800px;
+    border-top: 1px solid rgba(61,90,115,0.08);
+  }
+
+  .prow-detail-inner {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 0;
+  }
+
+  .prow-detail-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    min-height: 280px;
+  }
+
+  .prow-detail-badge {
+    position: absolute;
+    top: 1rem; left: 1rem;
+    background: var(--slate);
+    color: #fff;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  .prow-detail-content { padding: 2rem; }
+  .prow-detail-brand { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grass); margin-bottom: 0.4rem; }
+
+  .prow-detail-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--slate-dark);
+    margin-bottom: 1rem;
+  }
+
+  .prow-detail-desc { font-size: 0.88rem; color: var(--text-light); line-height: 1.75; margin-bottom: 1.2rem; }
+
+  .prow-detail-features { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+  .feat {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    background: var(--cream);
+    color: var(--slate);
+    padding: 0.25rem 0.65rem;
+    border-radius: 2px;
+    border: 1px solid rgba(61,90,115,0.12);
+  }
+
+  .prow-options { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .prow-option-group { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; min-width: 140px; }
+  .opt-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); }
+  .opt-select {
+    background: var(--warm-white);
+    border: 1px solid rgba(61,90,115,0.2);
+    color: var(--text);
+    padding: 0.55rem 0.8rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .opt-select:focus { border-color: var(--slate); }
+
+  .prow-detail-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(61,90,115,0.08);
+  }
+
+  .prow-detail-price { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--slate-dark); }
+
+  .btn-add {
+    background: var(--slate);
+    color: #fff;
+    border: none;
+    padding: 0.75rem 1.8rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-add:hover { background: var(--pink); }
+  .btn-add.added { background: var(--grass); }
+
+  /* Basket items */
+  .basket-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #f0ece4;
+  }
+  .basket-item-info { flex: 1; }
+  .basket-item-name { font-size: 0.88rem; color: var(--text); line-height: 1.4; margin-bottom: 0.2rem; }
+  .basket-item-price { font-size: 0.78rem; color: #aaa; }
+  .basket-qty-controls { display: flex; align-items: center; gap: 0.4rem; }
+  .qty-btn { width: 28px; height: 28px; background: #f5f0e8; border: none; cursor: pointer; border-radius: 2px; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+  .qty-btn:hover { background: #e8e2d8; }
+  .basket-item-total { font-size: 0.95rem; font-weight: 500; color: var(--slate-dark); min-width: 44px; text-align: right; }
+
+  @media (max-width: 700px) {
+    .prow-detail-inner { grid-template-columns: 1fr; }
+    .prow-detail-img { min-height: 160px; }
+    .prow-tagline { display: none; }
+  }
+</style>
+
+<script src="https://www.paypal.com/sdk/js?client-id=sb&currency=GBP&components=buttons" data-namespace="paypal_sdk"></script>
+
+<script>
+  // ── State ──────────────────────────────────────────────
+  let basket = [];
+  let paypalRendered = false;
+
+  // ── Product expand/collapse ────────────────────────────
+  function toggleProduct(id) {
+    const detail = document.getElementById('detail-' + id);
+    const toggle = document.getElementById('toggle-' + id);
+    const isOpen = detail.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.prow-detail').forEach(d => d.classList.remove('open'));
+    document.querySelectorAll('.prow-toggle').forEach(t => {
+      t.classList.remove('open');
+      t.querySelector('span').textContent = 'View Details';
+    });
+
+    if (!isOpen) {
+      detail.classList.add('open');
+      toggle.classList.add('open');
+      toggle.querySelector('span').textContent = 'Close';
+      // Smooth scroll into view
+      setTimeout(() => detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+    }
+  }
+
+  // ── Category filter ────────────────────────────────────
+  function filterCat(cat, btn) {
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    // Close any open detail
+    document.querySelectorAll('.prow-detail').forEach(d => d.classList.remove('open'));
+    document.querySelectorAll('.prow-toggle').forEach(t => {
+      t.classList.remove('open');
+      if (t.querySelector('span')) t.querySelector('span').textContent = 'View Details';
+    });
+    document.querySelectorAll('.prow').forEach(p => {
+      p.style.display = (cat === 'all' || p.dataset.category === cat) ? '' : 'none';
+    });
+  }
+
+  // ── Add to basket ──────────────────────────────────────
+  function addItem(name, sizeId, price, qtyId, btn) {
+    const sizeEl = document.getElementById(sizeId);
+    const qtyEl = document.getElementById(qtyId);
+    const variant = sizeEl ? sizeEl.value : '';
+    const qty = qtyEl ? parseInt(qtyEl.value) : 1;
+    const fullName = variant ? name + ' — ' + variant : name;
+
+    const existing = basket.find(i => i.name === fullName);
+    if (existing) {
+      existing.qty += qty;
+    } else {
+      basket.push({ name: fullName, price, qty });
+    }
+
+    btn.textContent = 'Added ✓';
+    btn.classList.add('added');
+    setTimeout(() => { btn.textContent = 'Add to Basket'; btn.classList.remove('added'); }, 2000);
+
+    updateCartBar();
+  }
+
+  // ── Cart bar ───────────────────────────────────────────
+  function updateCartBar() {
+    const count = basket.reduce((s, i) => s + i.qty, 0);
+    const total = basket.reduce((s, i) => s + i.price * i.qty, 0);
+    document.getElementById('cart-count').textContent = count;
+    document.getElementById('cart-total').textContent = total.toFixed(2);
+    document.getElementById('cart-bar').style.display = count > 0 ? 'flex' : 'none';
+  }
+
+  // ── Open/close basket ──────────────────────────────────
+  function openBasket() {
+    renderBasket();
+    document.getElementById('basket-overlay').style.display = 'block';
+    document.getElementById('basket-panel').style.display = 'flex';
+    if (!paypalRendered && basket.length > 0) renderPayPal();
+  }
+
+  function closeBasket() {
+    document.getElementById('basket-overlay').style.display = 'none';
+    document.getElementById('basket-panel').style.display = 'none';
+  }
+
+  // ── Render basket contents ─────────────────────────────
+  function renderBasket() {
+    const itemsEl = document.getElementById('basket-items');
+    const footerEl = document.getElementById('basket-footer');
+    const emptyEl = document.getElementById('basket-empty');
+    const total = basket.reduce((s, i) => s + i.price * i.qty, 0);
+
+    if (basket.length === 0) {
+      itemsEl.innerHTML = '';
+      footerEl.style.display = 'none';
+      emptyEl.style.display = 'block';
+      paypalRendered = false;
+      return;
+    }
+
+    emptyEl.style.display = 'none';
+    footerEl.style.display = 'block';
+    document.getElementById('b-subtotal').textContent = '£' + total.toFixed(2);
+    document.getElementById('b-total').textContent = '£' + total.toFixed(2);
+
+    itemsEl.innerHTML = basket.map((item, i) => `
+      <div class="basket-item">
+        <div class="basket-item-info">
+          <div class="basket-item-name">${item.name}</div>
+          <div class="basket-item-price">£${item.price.toFixed(2)} each</div>
+        </div>
+        <div class="basket-qty-controls">
+          <button class="qty-btn" onclick="changeQty(${i},-1)">−</button>
+          <span style="font-size:0.9rem;min-width:20px;text-align:center;">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i},1)">+</button>
+        </div>
+        <div class="basket-item-total">£${(item.price * item.qty).toFixed(2)}</div>
+      </div>
+    `).join('');
+
+    // Re-render PayPal when basket changes
+    if (paypalRendered) {
+      paypalRendered = false;
+      document.getElementById('paypal-container').innerHTML = '';
+      renderPayPal();
+    } else {
+      renderPayPal();
+    }
+  }
+
+  function changeQty(index, delta) {
+    basket[index].qty += delta;
+    if (basket[index].qty <= 0) basket.splice(index, 1);
+    updateCartBar();
+    renderBasket();
+  }
+
+  // ── PayPal integration ─────────────────────────────────
+  function renderPayPal() {
+    if (basket.length === 0) return;
+    const container = document.getElementById('paypal-container');
+    if (!container) return;
+
+    const total = basket.reduce((s, i) => s + i.price * i.qty, 0);
+    const items = basket.map(i => ({
+      name: i.name.substring(0, 127),
+      quantity: String(i.qty),
+      unit_amount: { currency_code: 'GBP', value: i.price.toFixed(2) }
+    }));
+
+    // Clear container
+    container.innerHTML = '';
+
+    paypal_sdk.Buttons({
+      style: {
+        layout: 'vertical',
+        color: 'gold',
+        shape: 'rect',
+        label: 'paypal',
+        height: 45
+      },
+      createOrder: function(data, actions) {
+        return actions.order.create({
+          purchase_units: [{
+            description: 'Snuffle & Co — British Dog Accessories',
+            amount: {
+              currency_code: 'GBP',
+              value: total.toFixed(2),
+              breakdown: {
+                item_total: { currency_code: 'GBP', value: total.toFixed(2) }
+              }
+            },
+            items: items
+          }]
+        });
+      },
+      onApprove: function(data, actions) {
+        return actions.order.capture().then(function(details) {
+          closeBasket();
+          basket = [];
+          updateCartBar();
+          paypalRendered = false;
+          document.getElementById('paypal-container').innerHTML = '';
+          showSuccess(details.payer.name.given_name);
+        });
+      },
+      onError: function(err) {
+        alert('Something went wrong with PayPal. Please try again or contact us at snuffleandco@gmail.com');
+      }
+    }).render('#paypal-container');
+
+    paypalRendered = true;
+  }
+
+  function showSuccess(name) {
+    // Inject a success banner
+    const banner = document.createElement('div');
+    banner.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#2d6a4f;color:#fff;padding:1.2rem 2rem;border-radius:4px;z-index:400;font-family:Cormorant Garamond,serif;font-size:1.1rem;box-shadow:0 8px 30px rgba(0,0,0,0.2);text-align:center;max-width:90vw;';
+    banner.innerHTML = `Thank you${name ? ', ' + name : ''}! 🐾<br><span style="font-family:DM Sans,sans-serif;font-size:0.82rem;opacity:0.85;">Order confirmed. We'll be in touch at snuffleandco@gmail.com shortly.</span>`;
+    document.body.appendChild(banner);
+    setTimeout(() => banner.remove(), 6000);
+  }
+</script>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="section-label" style="color:var(--pink);">Get In Touch</p>
+        <h2 class="section-title">Let's Get Your Dog Booked In</h2>
+        <div class="divider"></div>
+        <p>Whether you're interested in walks, solo outings, a home check-in, or you want to know more about what we stock — we'd love to hear from you. We're based in Burwash, East Sussex, and most of our walks take in the beautiful surrounding countryside.</p>
+
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <span>Burwash, East Sussex, TN19</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🌐</div>
+            <span>www.snuffleandco.com</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📸</div>
+            <span>@snufflecoltd on Instagram</span>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem; padding:1.5rem; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:4px;">
+          <p style="font-size:0.8rem; color:rgba(255,255,255,0.45); letter-spacing:0.05em; text-transform:uppercase; margin-bottom:0.8rem;">Quick Reminder</p>
+          <p style="font-size:0.88rem; color:rgba(255,255,255,0.6); line-height:1.6;">Weekday walks & check-ins from <strong style="color:#fff;">£15</strong>. Additional household dogs just <strong style="color:#fff;">£3</strong> extra. Weekend/bank holiday rate <strong style="color:#fff;">£25</strong> per service.</p>
+        </div>
+      </div>
+
+      <div class="contact-form-wrapper">
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="Jane Smith">
+            </div>
+            <div class="form-group">
+              <label>Dog's Name</label>
+              <input type="text" placeholder="Biscuit">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="jane@example.com">
+          </div>
+          <div class="form-group">
+            <label>What Are You After?</label>
+            <select>
+              <option value="">Select a service...</option>
+              <option>Country Walk (60 min group)</option>
+              <option>Solo Walk (30 min)</option>
+              <option>Home Check-in (30 min)</option>
+              <option>Shop Enquiry</option>
+              <option>Just a chat!</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tell Us About Your Dog</label>
+            <textarea placeholder="Breed, age, any quirks we should know? The more you tell us, the better..."></textarea>
+          </div>
+          <button class="submit-btn">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Snuffle <span>&</span> Co</div>
+  <p style="margin-bottom:0.8rem;">British-Made Dog Essentials & Countryside Dog Walking · Burwash, East Sussex</p>
+  <p>
+    <a href="mailto:snuffleandco@gmail.com">snuffleandco@gmail.com</a> · 
+    <a href="https://instagram.com/snufflecoltd">@snufflecoltd</a> · 
+    <a href="https://snuffleandco.com">www.snuffleandco.com</a>
+  </p>
+  <p style="margin-top:1rem;">© 2026 Snuffle & Co · All rights reserved · Proudly British 🇬🇧</p>
+</footer>
+
+</body>
+</html>
